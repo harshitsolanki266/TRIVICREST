@@ -3,8 +3,8 @@ var PHONE = "919887674410";
 
 // Product catalog array: [Name, Category, Description, ImagePath]
 var P = [
-  ["Turmeric powder", "Ground", "Deep colour, earthy and warm.", "images/turmeric(10).jpg"],
-  ["Red chilli powder", "Ground", "Bright heat for everyday cooking.", "images/Spicy Red Chili Flakes in Rustic Kitchen Setting.jpg"],
+  ["Turmeric", "Ground", "Deep colour, earthy and warm.", "images/turmeric(10).jpg"],
+  ["Red chilli", "Ground", "Bright heat for everyday cooking.", "images/Spicy Red Chili Flakes in Rustic Kitchen Setting.jpg"],
   ["Coriander powder", "Ground", "Fresh, citrusy, a base for curries.", "images/Coriander Powder.jpg"],
   ["Cumin seeds", "Whole", "Aromatic seeds for tempering.", "images/Cumin Seeds (Zeera).jpg"],
   ["Black pepper", "Whole", "Sharp, bold heat from whole berries.", "images/black pepper.jpg"],
@@ -47,22 +47,48 @@ var P = [
 ];
 
 document.addEventListener("DOMContentLoaded", function () {
-  // Mobile burger menu toggle
+  // Mobile slide-out drawer toggle
   var burger = document.querySelector(".burger");
   var navMenu = document.querySelector(".nav-menu");
 
   if (burger && navMenu) {
+    var backdrop = document.createElement("div");
+    backdrop.className = "nav-backdrop";
+    document.body.appendChild(backdrop);
+
+    var drawerTop = document.createElement("div");
+    drawerTop.className = "drawer-top";
+    drawerTop.innerHTML =
+      '<span class="drawer-title">Menu</span>' +
+      '<button type="button" class="drawer-close" aria-label="Close navigation">&times;</button>';
+    navMenu.insertBefore(drawerTop, navMenu.firstChild);
+
+    var closeBtn = drawerTop.querySelector(".drawer-close");
+
+    function setDrawerState(open) {
+      navMenu.classList.toggle("open", open);
+      backdrop.classList.toggle("open", open);
+      burger.classList.toggle("open", open);
+      burger.setAttribute("aria-expanded", open ? "true" : "false");
+      document.body.style.overflow = open ? "hidden" : "";
+    }
+
     burger.addEventListener("click", function () {
-      var isOpen = navMenu.classList.toggle("open");
-      burger.classList.toggle("open", isOpen);
-      burger.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      var isOpen = !navMenu.classList.contains("open");
+      setDrawerState(isOpen);
+    });
+
+    closeBtn.addEventListener("click", function () {
+      setDrawerState(false);
+    });
+
+    backdrop.addEventListener("click", function () {
+      setDrawerState(false);
     });
 
     navMenu.querySelectorAll("a").forEach(function (link) {
       link.addEventListener("click", function () {
-        navMenu.classList.remove("open");
-        burger.classList.remove("open");
-        burger.setAttribute("aria-expanded", "false");
+        setDrawerState(false);
       });
     });
   }
