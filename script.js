@@ -1,10 +1,10 @@
 // Set your WhatsApp number here: country code + number, digits only (e.g. 919876543210)
 var PHONE = "919887674410";
 
-// Product catalog array: [Name, Category, Description, ImagePath]
+// Spices catalog array: [Name, Category, Description, ImagePath]
 var P = [
-  ["Turmeric", "Ground", "Deep colour, earthy and warm.", "images/turmeric(10).jpg"],
-  ["Red chilli", "Ground", "Bright heat for everyday cooking.", "images/Spicy Red Chili Flakes in Rustic Kitchen Setting.jpg"],
+  ["Turmeric powder", "Ground", "Deep colour, earthy and warm.", "images/turmeric(10).jpg"],
+  ["Red chilli powder", "Ground", "Bright heat for everyday cooking.", "images/Spicy Red Chili Flakes in Rustic Kitchen Setting.jpg"],
   ["Coriander powder", "Ground", "Fresh, citrusy, a base for curries.", "images/Coriander Powder.jpg"],
   ["Cumin seeds", "Whole", "Aromatic seeds for tempering.", "images/Cumin Seeds (Zeera).jpg"],
   ["Black pepper", "Whole", "Sharp, bold heat from whole berries.", "images/black pepper.jpg"],
@@ -44,6 +44,36 @@ var P = [
   ["Pomegranate Seed", "Specialty", "Tangy, fruity dried seeds (Anardana) for chaats.", "images/pomegranate_seed.png"],
   ["Vanilla", "Specialty", "Rich, sweet aroma for desserts and baking.", "images/vanilla.png"],
   ["Saffron", "Specialty", "Exquisite, floral spice for rich rice dishes and sweets.", "images/saffron.png"]
+];
+
+// Food & Agricultural Products array: [Name, Category, Description, ImagePath]
+var FOOD_PRODUCTS = [
+  ["Basmati rice", "Grains", "Long-grain aromatic Indian rice, aged and graded for export.", "images/basmati-rice.jpg"],
+  ["Non-basmati rice", "Grains", "Parboiled and raw varieties sorted for consistent grain length.", "images/non-basmati-rice.jpg"],
+  ["Maize (corn)", "Grains", "Cleaned yellow maize kernels for food processing and feed.", "images/maize.jpg"],
+  ["Pearl millet", "Grains", "Nutrient-rich bajra grains, cleaned and machine-sorted.", "images/pearl-millet.jpg"],
+  ["Finger millet", "Grains", "Wholesome ragi grains with high natural fibre and calcium.", "images/finger-millet.jpg"],
+
+  ["Chickpeas", "Pulses", "Kabuli and Desi varieties, size-graded and moisture-checked.", "images/chickpeas.jpg"],
+  ["Mung beans (green gram)", "Pulses", "Whole green mung beans, cleaned and sorted for export.", "images/mung-beans.jpg"],
+  ["Pigeon peas", "Pulses", "Whole and split toor pulses sourced from major Indian belts.", "images/pigeon-peas.jpg"],
+
+  ["Groundnuts (peanuts)", "Oilseeds", "Bold and Java varieties, hand-picked and aflatoxin-tested.", "images/groundnuts.jpg"],
+
+  ["Onion", "Fresh vegetable", "Firm red and pink Indian onions, cured and mesh-packed.", "images/onion.jpg"],
+  ["Potato", "Fresh vegetable", "Table and processing-grade potatoes, graded by size.", "images/potato.jpg"],
+  ["Green chilli", "Fresh vegetable", "Fresh, crisp G4 and local varieties packed for air and sea freight.", "images/green-chilli.jpg"],
+  ["Okra", "Fresh vegetable", "Tender, export-grade ladyfinger harvested and cooled promptly.", "images/okra.jpg"],
+  ["Garlic", "Fresh vegetable", "Pungent, firm white and pink bulbs sorted for shelf life.", "images/fresh-garlic.jpg"],
+
+  ["Banana (Cavendish)", "Fresh fruit", "Export-grade green Cavendish bananas in ventilated cartons.", "images/banana.jpg"],
+  ["Pomegranate", "Fresh fruit", "Bhagwa variety with deep red arils and sweet-tart flavour.", "images/pomegranate.jpg"],
+
+  ["Walnuts", "Nuts", "Kashmiri in-shell walnuts and light halves, vacuum-packed.", "images/walnuts.jpg"],
+
+  ["Gherkins (pickled cucumber)", "Processed", "Graded gherkins preserved in brine, vinegar or acetic acid.", "images/gherkins.jpg"],
+  ["Mango pulp", "Processed", "Alphonso and Totapuri aseptic mango pulp for beverages and dairy.", "images/mango-pulp.jpg"],
+  ["Frozen green peas", "Processed", "IQF tender green peas blanched and frozen to lock in sweetness.", "images/frozen-green-peas.jpg"]
 ];
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -99,10 +129,10 @@ document.addEventListener("DOMContentLoaded", function () {
     if (a.getAttribute("href") === nav) a.classList.add("on");
   });
 
-  // Generate HTML structure for an individual spice card
+  // Generate HTML structure for an individual product/spice card
   function card(p) {
     var safeImg = encodeURI(p[3]);
-    return '<div class="card spice-card" style="background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.45)), url(\'' + safeImg + '\');">' +
+    return '<div class="card spice-card" style="background-color: #162E21; background-image: linear-gradient(rgba(0,0,0,0.25), rgba(0,0,0,0.55)), url(\'' + safeImg + '\');">' +
              '<div class="card-content">' +
                '<h3>' + p[0] + '</h3>' +
                '<p>' + p[2] + '</p>' +
@@ -117,7 +147,7 @@ document.addEventListener("DOMContentLoaded", function () {
     f.innerHTML = [0, 1, 3, 7].map(function (i) { return card(P[i]); }).join("");
   }
 
-  // Render product catalog with dynamic filter buttons
+  // Render spices catalog with dynamic filter buttons (products.html)
   var g = document.getElementById("grid");
   if (g) {
     var show = function (t) {
@@ -134,6 +164,23 @@ document.addEventListener("DOMContentLoaded", function () {
     show("All");
   }
 
+  // Render food & agricultural products catalog with filter buttons (food-products.html)
+  var fg = document.getElementById("food-grid");
+  if (fg) {
+    var showFood = function (t) {
+      fg.innerHTML = FOOD_PRODUCTS.filter(function (p) { return t === "All" || p[1] === t; }).map(card).join("");
+      document.querySelectorAll(".food-filters button").forEach(function (b) {
+        b.classList.toggle("on", b.textContent === t);
+      });
+    };
+
+    document.querySelectorAll(".food-filters button").forEach(function (b) {
+      b.addEventListener("click", function () { showFood(b.textContent); });
+    });
+
+    showFood("All");
+  }
+
   // WhatsApp quote/order form handler
   var s = document.getElementById("send");
   if (s) {
@@ -142,7 +189,7 @@ document.addEventListener("DOMContentLoaded", function () {
         var el = document.getElementById(id);
         return (el && el.value.trim()) ? el.value.trim() : "-";
       };
-      var m = "Hello, I want to request a quote / order spices.\n" +
+      var m = "Hello, I want to request a quote / order products.\n" +
               "Company: " + v("company") + "\n" +
               "Country: " + v("country") + "\n" +
               "Email: " + v("email") + "\n" +
