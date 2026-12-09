@@ -139,10 +139,13 @@ document.addEventListener("DOMContentLoaded", function () {
     navMenu.querySelectorAll("a").forEach(function (link) {
       if (!link.classList.contains("dropdown-trigger")) {
         link.addEventListener("click", function () {
-          setDrawerState(false);
+          setTimeout(function () {
+            setDrawerState(false);
+          }, 150);
         });
       }
     });
+  }
 
   // Highlight current page navigation link
   var nav = location.pathname.split("/").pop() || "index.html";
