@@ -3,9 +3,9 @@ var PHONE = "919887674410";
 
 // Spices catalog array: [Name, Category, Description, ImagePath]
 var P = [
-  ["Turmeric powder", "Ground", "Deep colour, earthy and warm.", "images/turmeric(10).jpg"],
-  ["Red chilli powder", "Ground", "Bright heat for everyday cooking.", "images/Spicy Red Chili Flakes in Rustic Kitchen Setting.jpg"],
-  ["Coriander powder", "Ground", "Fresh, citrusy, a base for curries.", "images/Coriander Powder.jpg"],
+  ["Turmeric", "Ground", "Deep colour, earthy and warm.", "images/turmeric.jpg"],
+  ["Red chilli", "Ground", "Bright heat for everyday cooking.", "images/chilli.jpg"],
+  ["Coriander", "Ground", "Fresh, citrusy, a base for curries.", "images/coriander.jpg"],
   ["Cumin seeds", "Whole", "Aromatic seeds for tempering.", "images/Cumin Seeds (Zeera).jpg"],
   ["Black pepper", "Whole", "Sharp, bold heat from whole berries.", "images/black pepper.jpg"],
   ["Green cardamom", "Whole", "Sweet, floral pods for tea and desserts.", "images/Cardamom Background _ Кардамон.jpg"],
@@ -176,7 +176,12 @@ document.addEventListener("DOMContentLoaded", function () {
   // Render favorite/featured items on the homepage
   var f = document.getElementById("featured");
   if (f) {
-    f.innerHTML = [0, 1, 3, 7].map(function (i) { return card(P[i]); }).join("");
+    f.innerHTML = [
+      card(P[0]),
+      card(P[1]),
+      card(P[3]),
+      card(FOOD_PRODUCTS[0])
+    ].join("");
   }
 
   // Render spices catalog with dynamic filter buttons (products.html)
