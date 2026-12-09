@@ -23,8 +23,10 @@ header .wrap {
 }
 
 .logo-img {
-  height: 65px;
+  height: 52px;
+  max-width: 260px;
   width: auto;
+  object-fit: contain;
   display: block;
 }
 
@@ -359,7 +361,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   }
 
   .logo-img {
-    height: 46px !important;
+    height: 40px !important;
+    max-width: 195px !important;
   }
 
   .burger {

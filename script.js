@@ -156,14 +156,19 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 
-  // Generate HTML structure for an individual product/spice card
+  function formatTag(cat) {
+    if (cat === "Whole") return "Whole, Ground";
+    if (cat === "Ground") return "Ground, Whole";
+    return cat;
+  }
+
+  // Generate HTML structure for an individual product/spice card (without description)
   function card(p) {
     var safeImg = encodeURI(p[3]);
     return '<div class="card spice-card" style="background-color: #162E21; background-image: linear-gradient(rgba(0,0,0,0.25), rgba(0,0,0,0.55)), url(\'' + safeImg + '\');">' +
              '<div class="card-content">' +
                '<h3>' + p[0] + '</h3>' +
-               '<p>' + p[2] + '</p>' +
-               '<span class="tag">' + p[1] + '</span>' +
+               '<span class="tag">' + formatTag(p[1]) + '</span>' +
              '</div>' +
            '</div>';
   }
