@@ -77,7 +77,7 @@ var FOOD_PRODUCTS = [
 ];
 
 document.addEventListener("DOMContentLoaded", function () {
-  // Mobile slide-out drawer toggle
+  // Mobile slide-out drawer toggle & dropdown accordion
   var burger = document.querySelector(".burger");
   var navMenu = document.querySelector(".nav-menu");
 
@@ -116,17 +116,44 @@ document.addEventListener("DOMContentLoaded", function () {
       setDrawerState(false);
     });
 
-    navMenu.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        setDrawerState(false);
+    // Mobile Dropdown Accordion Toggle
+    var dropdownTrigger = navMenu.querySelector(".dropdown-trigger");
+    var dropdownParent = navMenu.querySelector(".nav-item-dropdown");
+    var dropdownMenu = navMenu.querySelector(".dropdown-menu");
+
+    if (dropdownTrigger && dropdownMenu) {
+      dropdownTrigger.addEventListener("click", function (e) {
+        if (window.innerWidth <= 768) {
+          e.preventDefault();
+          var isOpen = dropdownMenu.classList.toggle("open");
+          if (dropdownParent) {
+            dropdownParent.classList.toggle("open", isOpen);
+          }
+          dropdownTrigger.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        }
       });
+    }
+
+    navMenu.querySelectorAll("a").forEach(function (link) {
+      if (!link.classList.contains("dropdown-trigger")) {
+        link.addEventListener("click", function () {
+          setDrawerState(false);
+        });
+      }
     });
   }
 
   // Highlight current page navigation link
   var nav = location.pathname.split("/").pop() || "index.html";
   document.querySelectorAll("nav a").forEach(function (a) {
-    if (a.getAttribute("href") === nav) a.classList.add("on");
+    if (a.getAttribute("href") === nav) {
+      a.classList.add("on");
+      var parentDrop = a.closest(".nav-item-dropdown");
+      if (parentDrop) {
+        var trigger = parentDrop.querySelector(".dropdown-trigger");
+        if (trigger) trigger.classList.add("on");
+      }
+    }
   });
 
   // Generate HTML structure for an individual product/spice card
