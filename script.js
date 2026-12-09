@@ -123,9 +123,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (dropdownTrigger && dropdownMenu) {
       dropdownTrigger.addEventListener("click", function (e) {
-        if (window.innerWidth <= 768) {
+        if (window.matchMedia("(max-width: 768px)").matches) {
           e.preventDefault();
-          var isOpen = dropdownMenu.classList.toggle("open");
+          e.stopPropagation();
+          var isOpen = !dropdownMenu.classList.contains("open");
+          dropdownMenu.classList.toggle("open", isOpen);
           if (dropdownParent) {
             dropdownParent.classList.toggle("open", isOpen);
           }
@@ -141,7 +143,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
       }
     });
-  }
 
   // Highlight current page navigation link
   var nav = location.pathname.split("/").pop() || "index.html";

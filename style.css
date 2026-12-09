@@ -380,7 +380,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.55);
+    background: rgba(0, 0, 0, 0.25);
     z-index: 60;
   }
 
